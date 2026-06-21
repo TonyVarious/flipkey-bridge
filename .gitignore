@@ -1,0 +1,45 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor and IDE state
+.idea/
+.vscode/
+*.iml
+
+# Android Studio / Gradle
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+**/captures/
+**/.externalNativeBuild/
+**/.cxx/
+
+# Keep the Gradle wrapper binary tracked
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Android build outputs and signing material
+*.apk
+*.ap_
+*.aab
+*.idsig
+*.jks
+*.keystore
+
+# Flipper / ufbt build outputs
+**/dist/
+**/.ufbt/
+**/fbt_modules/
+*.fap
+*.elf
+*.dfu
+
+# Local logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+

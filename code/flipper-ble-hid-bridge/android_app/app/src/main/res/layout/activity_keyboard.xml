@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- Status + key info bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="13sp"
+            android:textColor="@color/text_primary"
+            android:text="⬤ Connecting…" />
+        <TextView
+            android:id="@+id/tvLastKey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Last: —"
+            android:textSize="12sp"
+            android:textColor="@color/accent"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvKeyCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  0 keys"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Tap-to-type area. Always shows "Tap to type" hint.
+         Switch button (🎵/⌨) sits in the bottom-right corner and
+         toggles the keyboard/media toolbar BELOW this card. -->
+    <FrameLayout
+        android:id="@+id/tapArea"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_tap_area">
+
+        <LinearLayout
+            android:id="@+id/keyboardHint"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⌨"
+                android:textSize="32sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tap to type"
+                android:textSize="16sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Mode-switch button added programmatically at bottom|end -->
+
+    </FrameLayout>
+
+    <!-- ══ Scrollable toolbar region ══════════════════════════════════════
+         Holds the keyboard toolbar and the media panel.
+         Default (portrait) sizing is here: wrap_content, so the toolbar sits at
+         its natural height pinned to the bottom and the tap area above fills the
+         rest — identical to the original layout. In landscape the window is too
+         short for that, so KeyboardActivity.updateToolbarLayout() switches this
+         to a weighted height; the ScrollView then caps the toolbar to the space
+         that's left and scrolls instead of running off-screen. fillViewport +
+         bottom gravity keep the keys pinned to the bottom when there's room. -->
+    <ScrollView
+        android:id="@+id/toolbarScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:scrollbars="vertical"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="bottom">
+
+            <!-- Keyboard toolbar (shown in keyboard mode) -->
+            <LinearLayout
+                android:id="@+id/keyboardToolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- F1–F12 row (scrollable) -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:background="@android:color/transparent"
+                    android:overScrollMode="never">
+                    <LinearLayout
+                        android:id="@+id/rowFkeys"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="3dp" />
+                </HorizontalScrollView>
+
+                <!-- 3 rows of square keys -->
+                <LinearLayout
+                    android:id="@+id/keyGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@android:color/transparent"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="4dp" />
+
+            </LinearLayout>
+
+            <!-- ══ Media toolbar (shown in media mode, hidden by default) ═════════ -->
+            <LinearLayout
+                android:id="@+id/mediaPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@android:color/transparent"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="4dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Invisible IME target — must be at the very bottom -->
+    <com.example.blehidbridge.ui.FlipperInputView
+        android:id="@+id/inputView"
+        android:layout_width="1dp"
+        android:layout_height="1dp" />
+
+</LinearLayout>

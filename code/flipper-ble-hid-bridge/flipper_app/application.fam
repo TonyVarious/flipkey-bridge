@@ -1,0 +1,10 @@
+App(
+    appid="ble_hid_bridge",
+    name="FlipKey Bridge",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="ble_hid_bridge_app",
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_icon="flipkey_10px.png",
+    fap_description="Receive keystrokes via BLE, forward via USB HID",
+)

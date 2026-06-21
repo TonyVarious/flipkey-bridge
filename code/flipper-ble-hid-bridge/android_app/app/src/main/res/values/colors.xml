@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ─── Material 3 dark scheme ───────────────────────────────────────────
+         Brand-derived from the app icon: teal "bridge" line as primary,
+         orange dot as tertiary, on a dark charcoal surface. -->
+
+    <color name="md_primary">#4FDBC9</color>
+    <color name="md_on_primary">#00382F</color>
+    <color name="md_primary_container">#005047</color>
+    <color name="md_on_primary_container">#72F8E4</color>
+
+    <color name="md_secondary">#B1CCC6</color>
+    <color name="md_on_secondary">#1C3531</color>
+    <color name="md_secondary_container">#334B47</color>
+    <color name="md_on_secondary_container">#CDE8E2</color>
+
+    <color name="md_tertiary">#FFB68C</color>
+    <color name="md_on_tertiary">#502500</color>
+    <color name="md_tertiary_container">#6F3A11</color>
+    <color name="md_on_tertiary_container">#FFDCC6</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+
+    <color name="md_background">#0E1513</color>
+    <color name="md_on_background">#DDE4E0</color>
+    <color name="md_surface">#0E1513</color>
+    <color name="md_on_surface">#DDE4E0</color>
+    <color name="md_surface_variant">#3F4946</color>
+    <color name="md_on_surface_variant">#BEC9C3</color>
+    <color name="md_outline">#89938F</color>
+    <color name="md_outline_variant">#3F4946</color>
+
+    <color name="md_surface_container_lowest">#090F0E</color>
+    <color name="md_surface_container_low">#161D1B</color>
+    <color name="md_surface_container">#1A211F</color>
+    <color name="md_surface_container_high">#252B29</color>
+    <color name="md_surface_container_highest">#2F3634</color>
+
+    <!-- ─── Legacy aliases (kept so existing layout references still resolve) ── -->
+    <color name="bg">@color/md_background</color>
+    <color name="text_primary">@color/md_on_surface</color>
+    <color name="text_secondary">@color/md_on_surface_variant</color>
+    <color name="accent">@color/md_primary</color>
+    <color name="divider">@color/md_outline_variant</color>
+    <color name="card_bg">@color/md_surface_container</color>
+</resources>
